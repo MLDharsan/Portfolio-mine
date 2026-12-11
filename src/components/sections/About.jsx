@@ -1,51 +1,50 @@
-import React, { useState } from 'react';
-import RadialGradientBackground from '../backgrounds/RadialGradientBackground';
-import { PERSONAL_INFO, ABOUT_STATS } from '../../utils/constants';
-import { SiReact, SiNextdotjs, SiTailwindcss, SiNodedotjs, SiMongodb } from "react-icons/si";
-import { Download, Code2, Sparkles } from 'lucide-react';
-import Fadein from '../animations/Fadein';
+import { ArrowUpRight, GraduationCap, Languages } from "lucide-react";
+import ScrollReveal from "../animations/ScrollReveal";
 
+const About = () => (
+  <section className="section section-paper" id="about">
+    <div className="page-wrap">
+      <ScrollReveal className="section-heading">
+        <p className="eyebrow eyebrow-dark">A little about me <span>01</span></p>
+        <h2>Building useful things.<br /><span className="muted-heading">Learning at every step.</span></h2>
+      </ScrollReveal>
+      <div className="about-grid">
+        <ScrollReveal className="about-story" delay={100}>
+          <p className="lead-copy">
+            I’m a Computer Science graduate from the University of Jaffna with hands-on experience
+            across full-stack, mobile, and cloud development.
+          </p>
+          <p>
+            From secure role-based applications to network research with deep reinforcement learning,
+            I enjoy taking a problem from an early idea to a considered technical solution. I value
+            collaborative teams, clean architecture, and staying curious about what technology can do.
+          </p>
+          <a className="text-link" href="#experience">More about my journey <ArrowUpRight size={16} /></a>
+        </ScrollReveal>
+        <div className="about-cards">
+          <ScrollReveal as="article" className="info-card education-card" delay={180}>
+            <div className="card-icon"><GraduationCap size={20} /></div>
+            <p className="card-kicker">Education</p>
+            <h3>BSc (Hons) in Computer Science</h3>
+            <p>University of Jaffna, Sri Lanka</p>
+            <p className="prior-education">St. Anthony’s College, Kandy · A/L: B, 2C · O/L: 8A, B</p>
+            <span className="card-date">Degree completed</span>
+          </ScrollReveal>
+          <ScrollReveal as="article" className="info-card languages-card" delay={300}>
+            <div className="card-icon"><Languages size={20} /></div>
+            <p className="card-kicker">Languages</p>
+            <div className="language-row"><span>Tamil</span><small>Native</small></div>
+            <div className="language-row"><span>English</span><small>Professional proficiency</small></div>
+            <div className="language-row"><span>Sinhala</span><small>Conversational</small></div>
+          </ScrollReveal>
+        </div>
+      </div>
+      <ScrollReveal className="about-footnote" delay={120}>
+        <span>Beyond the screen</span>
+        <p>Student representative · Computer Society member · IEEE Student Branch member</p>
+      </ScrollReveal>
+    </div>
+  </section>
+);
 
-const About = () => {
-
-    const skills = [
-        { name: "React.js", icon:SiReact, color: '#61DAFB'},
-        { name: "Next.js", icon:SiNextdotjs, color: '#000000'},
-        { name: "TypeScript", icon:Code2, color: '#3178C6'},
-        { name: "Tailwind CSS", icon:SiTailwindcss, color: '#068604'},
-        { name: "Node.js", icon:SiNodedotjs, color: '#339933'},
-        { name: "MongoDB", icon:SiMongodb, color: '#47A248'},
-    ];
-
-  return <section id="about" className="relative min-h-screen flex items-center bg-black">
-    <RadialGradientBackground variant="about" />
-    
-    <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="cl">
-                <div className="cl">
-                    <Fadein delay={60}>
-                        <div className="cl">
-                            <Code className="" />
-                            <span className=''>
-                                FUll-Stack Developer
-                            </span>
-                            <Sparkles className='' />
-                        </div>
-                    </Fadein>
-
-                    <Fadein delay={100}>
-                        <h2 className="text-3xl md:text-4xl font-normal text-white mb-6 leading-tight">
-                            Crafting Digital Experience That Matter
-                        </h2>
-                    </Fadein>
-                    <Fadein delay={200}>
-                        <div className=''>
-                            {PERSONAL_INFO.about}
-                        </div>
-                    </Fadein>
-                </div>
-            </div>
-}
-
-export default About
+export default About;

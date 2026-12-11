@@ -1,137 +1,55 @@
-import React from "react"
-import { ChevronDown, Star } from "lucide-react"
-import {
-  SiReact,
-  SiNextdotjs,
-  SiTailwindcss,
-  SiNodedotjs,
-  SiMongodb,
-} from "react-icons/si"
-import { PERSONAL_INFO, STATS } from "../../utils/constants"
-import { scrollToSection } from "../../hooks/UseScrollSpy"
-import Fadein from "../animations/Fadein"
-import RadialGradientBackground from "../backgrounds/RadialGradientBackground"
-import developerImg from "../../assets/developer.jpg"
+import { ArrowDown, ArrowDownToLine, ArrowUpRight, Github, Linkedin, MapPin } from "lucide-react";
+import { PERSONAL_INFO } from "../../utils/constants";
+import ScrollReveal from "../animations/ScrollReveal";
+import developerImg from "../../assets/developer-cutout.png";
 
-const Hero = () => {
-  return (
-    <section className="relative min-h-screen flex items-center overflow-hidden bg-black">
-      <RadialGradientBackground variant="hero" />
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-
-          {/* Left column */}
-          <div className="text-left">
-            <Fadein delay={0}>
-              <div className="inline-flex items-center gap-2.5 px-[18px] py-[11px] mb-8 bg-gradient-to-r from-primary/10 via-primary/15 to-primary/20 border border-primary/20 rounded-full">
-                <Star className="w-4 h-4 text-white fill-white" />
-                <span className="text-xs md:text-sm text-white tracking-[1.2px]">
-                  {PERSONAL_INFO.title} | Based in
-                </span>
-              </div>
-            </Fadein>
-
-            <Fadein delay={100}>
-              <h1 className="text-4xl md:text-5xl lg:text-6xl font-normal text-white mb-6 leading-tight">
-                React.js Developer Portfolio
-              </h1>
-            </Fadein>
-
-            <Fadein delay={200}>
-              <p className="text-lg text-white/70 max-w-[550px] mb-8">
-                Building modern and responsive web applications with React
-                JavaScript and cutting-edge technologies. Transforming ideas
-                into exceptional digital experiences.
-              </p>
-            </Fadein>
-
-            <Fadein delay={300}>
-              <button
-                onClick={() => scrollToSection("contact")}
-                className="inline-flex items-center gap-2 mb-12 group"
-              >
-                <div className="relative z-10 bg-white text-[#212121] rounded-[17px] px-[26px] py-[13px] text-base font-medium border border-white">
-                  Get in Touch
-                </div>
-              </button>
-            </Fadein>
-
-            <Fadein delay={400}>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-10 max-w-full">
-                {STATS.map((stat, index) => (
-                  <div
-                    key={index}
-                    className="text-left border-r border-white/50 pr-10 last:border-r-0"
-                  >
-                    <div className="text-2xl font-normal text-primary mb-[8px] font-mono">
-                      {stat.value}
-                    </div>
-                    <p className="text-sm text-white leading-snug">
-                      {stat.label}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </Fadein>
-          </div>
-
-          {/* Right column */}
-          <Fadein delay={200}>
-            <div className="relative">
-              <div className="relative overflow-hidden rounded-2xl h-[520px] max-w-[500px] ml-auto group">
-
-                <div className="absolute inset-0 rounded-2xl overflow-hidden"></div>
-                <div className="absolute inset-[-2px] bg-linear-to-r from-primary/20 via-primary/10 to-primary animate-spin-slow rounded-2xl"></div>
-
-                {/* Image Container */}
-                <div className="relative rounded-2xl overflow-hidden m-[2px] h-[calc(100%-4px)]">
-                  <img
-                    src={developerImg}
-                    alt="Developer"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-
-                {/* Technology Logos */}
-                <div className="absolute bottom-6 left-6 z-20">
-                  <Fadein delay={500}>
-                    <div className="flex items-center gap-4 bg-black/40 backdrop-blur-sm border border-white/10 rounded-full px-6 py-3">
-                      <div className="w-6 h-6 flex items-center justify-center hover:scale-110 transition-transform duration-300">
-                        <SiReact className="w-full h-full text-primary" />
-                      </div>
-                      <div className="w-6 h-6 flex items-center justify-center hover:scale-110 transition-transform duration-300">
-                        <SiNextdotjs className="w-full h-full text-primary" />
-                      </div>
-                      <div className="w-6 h-6 flex items-center justify-center hover:scale-110 transition-transform duration-300">
-                        <SiNodedotjs className="w-full h-full text-primary" />
-                      </div>
-                      <div className="w-6 h-6 flex items-center justify-center hover:scale-110 transition-transform duration-300">
-                        <SiMongodb className="w-full h-full text-primary" />
-                      </div>
-                      <div className="w-6 h-6 flex items-center justify-center hover:scale-110 transition-transform duration-300">
-                        <SiTailwindcss className="w-full h-full text-primary" />
-                      </div>
-                    </div>
-                  </Fadein>
-                </div>
-
-              </div>
-            </div>
-          </Fadein>
-
+const Hero = () => (
+  <section className="hero" id="home">
+    <div className="hero-grid page-wrap">
+      <ScrollReveal className="hero-copy" delay={100}>
+        <p className="eyebrow">
+          <span className="status-dot" />
+          <span className="hero-eyebrow-title">Software engineer <span className="hero-eyebrow-divider">×</span> creative problem solver</span>
+        </p>
+        <h1>
+          Muralidharan<br />
+          <span className="accent-text">Logadharsan</span>
+        </h1>
+        <p className="hero-role">Computer Science graduate <span>·</span> Full-stack developer</p>
+        <p className="hero-description">
+          Building digital products that solve real problems — from full-stack apps to intelligent network systems.
+        </p>
+        <div className="hero-actions">
+          <a className="button button-primary" href="#projects">Explore my work <ArrowDown size={17} /></a>
+          <a className="button button-quiet" href={PERSONAL_INFO.resume} download>
+            Download CV <ArrowDownToLine size={17} />
+          </a>
         </div>
-      </div>
-      {/* Scroll Indicator */}
-      <button
-        onClick={() => scrollToSection("about")}
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce"
-      >
-          <ChevronDown className="w-8 h-8 text-primary"/>
-      </button>
+        <div className="hero-meta">
+          <span><MapPin size={15} /> {PERSONAL_INFO.location}</span>
+          <a href={PERSONAL_INFO.github} target="_blank" rel="noreferrer" aria-label="GitHub">
+            <Github size={17} /> GitHub
+          </a>
+          <a href={PERSONAL_INFO.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn">
+            <Linkedin size={17} /> LinkedIn
+          </a>
+        </div>
+      </ScrollReveal>
 
-    </section>
-  )
-}
+      <ScrollReveal className="hero-visual" animation="fade-in" delay={250} duration={1000}>
+        <div className="portrait-frame">
+          <img src={developerImg} alt="Portrait of Muralidharan Logadharsan" />
+          <div className="portrait-caption">
+            <span className="caption-mark">ML</span>
+            <span><strong>Curious by nature.</strong><small>Engineer by choice.</small></span>
+            <ArrowUpRight size={19} />
+          </div>
+        </div>
+        <span className="hero-index">01 / PORTFOLIO</span>
+      </ScrollReveal>
+    </div>
+    <a className="scroll-cue" href="#about"><span>Scroll to discover</span><ArrowDown size={15} /></a>
+  </section>
+);
 
-export default Hero
+export default Hero;

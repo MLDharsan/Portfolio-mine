@@ -1,30 +1,28 @@
-import { useState, useEffect,useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
-export const useScrollReveal = (options = {}) => {
-    const {
-        threshold = 0.1,
-        rootMargin = '0px',
-    } = options;
+export const useScrollReveal = ({ threshold = 0.15, rootMargin = "0px 0px -40px 0px" } = {}) => {
+  const [isVisible, setIsVisible] = useState(false);
+  const ref = useRef(null);
 
-    const [isVisible, setIsVisible] = useState(false);
-    const Ref = useRef(null);
+  useEffect(() => {
+    const element = ref.current;
+    if (!element) return undefined;
 
-    useEffect(() => {
-        const element = Ref.current;
-        if (!element) return;
+    if (!("IntersectionObserver" in window)) {
+      const frame = window.requestAnimationFrame(() => setIsVisible(true));
+      return () => window.cancelAnimationFrame(frame);
+    }
 
-        const observer = new IntersectionObserver(([entry]) => {
-            if (entry.isIntersecting) {
-                setIsVisible(true);
-                observer.unobserve(element); //unobserve after reveal
-            }   
-        }, { threshold, rootMargin });
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) {
+        setIsVisible(true);
+        observer.unobserve(element);
+      }
+    }, { threshold, rootMargin });
 
-        observer.observe(element);
-        return () => {
-            observer.unobserve(element);
-        };
-    }, [threshold, rootMargin]);
-    
-    return { isVisible, Ref };
-};  
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [threshold, rootMargin]);
+
+  return { isVisible, ref };
+};
